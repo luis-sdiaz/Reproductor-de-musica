@@ -8,7 +8,7 @@ import {
   type CSSProperties,
   type FormEvent,
 } from 'react';
-import styles from './App.module.css';
+import styles from './styles/App.module.css';
 import { demoTracks } from './data/demoTracks';
 
 type InsertMode = 'start' | 'end' | 'position';
