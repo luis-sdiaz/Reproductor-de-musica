@@ -1,0 +1,29 @@
+Project: Music Player
+Purpose: Educational university project
+
+ASSET 1
+Title: Energy
+Artist: POKKI DJ
+Source: https://www.jamendo.com/track/1129271/energy
+License: Creative Commons license selected by the artist on Jamendo (confirm exact variant on track page)
+Downloaded on: 2026-04-11
+Usage note: Used as demo audio in an educational, non-commercial university project.
+Attribution required: Confirm according to the exact Creative Commons license shown on Jamendo
+
+ASSET 2
+Title: Baila
+Artist: ALFONSO LUGO
+Source: https://www.jamendo.com/track/1890762/baila
+License: Creative Commons license selected by the artist on Jamendo (confirm exact variant on track page)
+Downloaded on: 2026-04-11
+Usage note: Used as demo audio in an educational, non-commercial university project.
+Attribution required: Confirm according to the exact Creative Commons license shown on Jamendo
+
+ASSET 3
+Title: 02 Hip Hop 101
+Artist: JUS DAZE
+Source: https://www.jamendo.com/track/1116463/02-hip-hop-101
+License: Creative Commons license selected by the artist on Jamendo (confirm exact variant on track page)
+Downloaded on: 2026-04-11
+Usage note: Used as demo audio in an educational, non-commercial university project.
+Attribution required: Confirm according to the exact Creative Commons license shown on Jamendo
