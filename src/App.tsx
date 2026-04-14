@@ -9,18 +9,10 @@ import {
   type FormEvent,
 } from 'react';
 import styles from './styles/App.module.css';
-import { demoTracks } from './data/demoTracks';
+import { demoTracks, type DemoTrack } from './data/demoTracks';
 
 type InsertMode = 'start' | 'end' | 'position';
 type MenuKey = 'home' | 'playlist' | 'album' | 'music';
-
-interface TrackItem {
-  id: string;
-  title: string;
-  artist: string;
-  audioUrl: string;
-  coverUrl?: string | null;
-}
 
 const QUICK_AUDIO_OPTIONS = [
   { label: 'Audio local 1', value: '/audio/song-1.mp3' },
@@ -67,7 +59,7 @@ function getCardLabel(index: number): string {
   return ['Aura', 'Neón', 'Pulse', 'Glow', 'Wave', 'Flow'][index % 6];
 }
 
-function renderCoverContent(track: TrackItem | null, fallback = '♪') {
+function renderCoverContent(track: DemoTrack | null, fallback = '♪') {
   if (track?.coverUrl) {
     return <img src={track.coverUrl} alt={track.title} style={coverImageStyle} />;
   }
@@ -77,13 +69,17 @@ function renderCoverContent(track: TrackItem | null, fallback = '♪') {
 
 export default function App() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const tracksRef = useRef<TrackItem[]>([]);
+  const tracksRef = useRef<DemoTrack[]>([]);
   const currentTrackIndexRef = useRef(-1);
 
-  const [tracks, setTracks] = useState<TrackItem[]>([]);
+  const [tracks, setTracks] = useState<DemoTrack[]>([]);
   const [currentTrackId, setCurrentTrackId] = useState<string | null>(null);
   const [activeMenu, setActiveMenu] = useState<MenuKey>('home');
   const [searchTerm, setSearchTerm] = useState('');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window === 'undefined') return 'light';
+    return window.localStorage.getItem('music-theme') === 'dark' ? 'dark' : 'light';
+  });
 
   const [isLoadingTracks, setIsLoadingTracks] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -134,6 +130,10 @@ export default function App() {
   useEffect(() => {
     currentTrackIndexRef.current = currentTrackIndex;
   }, [currentTrackIndex]);
+
+  useEffect(() => {
+    window.localStorage.setItem('music-theme', theme);
+  }, [theme]);
 
   const previousTrack =
     currentTrackIndex > 0 ? tracks[currentTrackIndex - 1] : null;
@@ -205,7 +205,7 @@ export default function App() {
     setToastMessage(message);
   };
 
-  const loadAudioTrack = useCallback(async (track: TrackItem, autoPlay = false): Promise<void> => {
+  const loadAudioTrack = useCallback(async (track: DemoTrack, autoPlay = false): Promise<void> => {
     const audio = audioRef.current;
     if (!audio) return;
 
@@ -228,7 +228,7 @@ export default function App() {
   }, []);
 
   const selectTrack = useCallback(
-    async (track: TrackItem, autoPlay = true, openPlayer = false): Promise<void> => {
+    async (track: DemoTrack, autoPlay = true, openPlayer = false): Promise<void> => {
       setCurrentTrackId(track.id);
       await loadAudioTrack(track, autoPlay);
 
@@ -342,7 +342,7 @@ export default function App() {
       return;
     }
 
-    const newTrack: TrackItem = {
+    const newTrack: DemoTrack = {
       id: generateTrackId(),
       title,
       artist,
@@ -350,12 +350,12 @@ export default function App() {
       coverUrl: null,
     };
 
-    let updatedTracks = [...tracks];
+    const updatedTracks = [...tracks];
 
     if (insertMode === 'start') {
-      updatedTracks = [newTrack, ...updatedTracks];
+      updatedTracks.unshift(newTrack);
     } else if (insertMode === 'end') {
-      updatedTracks = [...updatedTracks, newTrack];
+      updatedTracks.push(newTrack);
     } else {
       const parsedPosition = Number.parseInt(insertPosition, 10);
 
@@ -461,7 +461,7 @@ export default function App() {
         setIsLoadingTracks(true);
         setLoadError(null);
 
-        const data: TrackItem[] = demoTracks.map((track) => ({ ...track }));
+        const data: DemoTrack[] = demoTracks.map((track) => ({ ...track }));
         setTracks(data);
 
         if (data.length > 0) {
@@ -500,7 +500,11 @@ export default function App() {
   const statusCard = renderStatusCard();
 
   return (
-    <div className={styles.page}>
+    <div
+      className={`${styles.page} ${
+        theme === 'dark' ? styles.themeDark : styles.themeLight
+      }`}
+    >
       <main className={styles.dashboardLayout}>
         <aside className={styles.sidebar}>
           <div className={styles.profileCard}>
@@ -557,11 +561,28 @@ export default function App() {
             </label>
 
             <div className={styles.topIcons}>
-              <button type="button" className={styles.topIconButton}>
-                ◌
+              <button
+                type="button"
+                title="Modo claro"
+                aria-label="Activar modo claro"
+                className={`${styles.topIconButton} ${
+                  theme === 'light' ? styles.themeToggleActive : ''
+                }`}
+                onClick={() => setTheme('light')}
+              >
+                ☀
               </button>
-              <button type="button" className={styles.topIconButton}>
-                ⚙
+
+              <button
+                type="button"
+                title="Modo oscuro"
+                aria-label="Activar modo oscuro"
+                className={`${styles.topIconButton} ${
+                  theme === 'dark' ? styles.themeToggleActive : ''
+                }`}
+                onClick={() => setTheme('dark')}
+              >
+                ☾
               </button>
             </div>
           </div>
@@ -1119,7 +1140,11 @@ export default function App() {
               <div className={styles.immersiveLeft}>
                 <div className={styles.immersiveArtwork}>
                   {currentTrack.coverUrl ? (
-                    <img src={currentTrack.coverUrl} alt={currentTrack.title} style={coverImageStyle} />
+                    <img
+                      src={currentTrack.coverUrl}
+                      alt={currentTrack.title}
+                      style={coverImageStyle}
+                    />
                   ) : (
                     <span className={styles.immersiveInitial}>
                       {currentTrack.title.charAt(0).toUpperCase()}

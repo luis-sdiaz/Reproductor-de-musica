@@ -1650,3 +1650,715 @@ select {
     justify-content: flex-start;
   }
 }
+.themeLight {
+  --app-bg: linear-gradient(180deg, #eef5ff 0%, #f8fbff 100%);
+  --panel-bg: rgba(255, 255, 255, 0.94);
+  --panel-soft: #f7f9ff;
+  --panel-strong: #eef3ff;
+  --border-color: #d8e3f2;
+  --text-color: #0f172a;
+  --muted-color: #64748b;
+  --icon-bg: #f3f7ff;
+  --icon-text: #1e293b;
+  --hero-bg: linear-gradient(135deg, #6fa3ff 0%, #7b79ff 52%, #8b5cf6 100%);
+  --shadow-soft: 0 18px 45px rgba(119, 136, 179, 0.14);
+  --shadow-strong: 0 18px 32px rgba(109, 94, 252, 0.22);
+  --accent-a: #6d5efc;
+  --accent-b: #38bdf8;
+}
+
+.themeDark {
+  --app-bg: radial-gradient(
+    circle at top,
+    #13213c 0%,
+    #08111f 62%,
+    #050b15 100%
+  );
+  --panel-bg: rgba(13, 22, 38, 0.92);
+  --panel-soft: rgba(18, 29, 49, 0.95);
+  --panel-strong: rgba(20, 33, 56, 0.98);
+  --border-color: rgba(123, 143, 184, 0.2);
+  --text-color: #f8fbff;
+  --muted-color: #9fb0cc;
+  --icon-bg: #16253d;
+  --icon-text: #f8fbff;
+  --hero-bg: linear-gradient(135deg, #203a72 0%, #4f46e5 52%, #7c3aed 100%);
+  --shadow-soft: 0 22px 55px rgba(0, 0, 0, 0.34);
+  --shadow-strong: 0 18px 32px rgba(56, 189, 248, 0.18);
+  --accent-a: #8b7dff;
+  --accent-b: #41c7ff;
+}
+
+.page {
+  background: var(--app-bg);
+  color: var(--text-color);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.themeLight .profileCard,
+.themeLight .menuCard,
+.themeLight .sideCard,
+.themeLight .mixCard,
+.themeLight .hitRow,
+.themeLight .bottomPlayer,
+.themeLight .modalPanel,
+.themeLight .modalPanelWide,
+.themeLight .playerView,
+.themeLight .searchBar,
+.themeLight .topIconButton,
+.themeLight .recentItem,
+.themeLight .nowPlayingCard,
+.themeLight .playlistRow,
+.themeLight .albumCard,
+.themeLight .statCard,
+.themeLight .textInput,
+.themeLight .selectInput,
+.themeLight .insertHint,
+.themeLight .quickFillButton,
+.themeLight .playerBarMini button,
+.themeLight .bottomControl,
+.themeLight .secondaryAction,
+.themeLight .nodeCard,
+.themeLight .sidePlayerCard,
+.themeLight .playerMainAction,
+.themeLight .primaryAction,
+.themeLight .closeButton,
+.themeLight .menuItem,
+.themeDark .profileCard,
+.themeDark .menuCard,
+.themeDark .sideCard,
+.themeDark .mixCard,
+.themeDark .hitRow,
+.themeDark .bottomPlayer,
+.themeDark .modalPanel,
+.themeDark .modalPanelWide,
+.themeDark .playerView,
+.themeDark .searchBar,
+.themeDark .topIconButton,
+.themeDark .recentItem,
+.themeDark .nowPlayingCard,
+.themeDark .playlistRow,
+.themeDark .albumCard,
+.themeDark .statCard,
+.themeDark .textInput,
+.themeDark .selectInput,
+.themeDark .insertHint,
+.themeDark .quickFillButton,
+.themeDark .playerBarMini button,
+.themeDark .bottomControl,
+.themeDark .secondaryAction,
+.themeDark .nodeCard,
+.themeDark .sidePlayerCard,
+.themeDark .playerMainAction,
+.themeDark .primaryAction,
+.themeDark .closeButton,
+.themeDark .menuItem {
+  background: var(--panel-bg);
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-soft);
+  color: var(--text-color);
+}
+
+.themeLight .mainPanel,
+.themeDark .mainPanel {
+  color: var(--text-color);
+}
+
+.themeLight .recommendationCard,
+.themeDark .recommendationCard {
+  background: var(--hero-bg);
+  box-shadow: var(--shadow-strong);
+}
+
+.themeLight .brandText,
+.themeDark .brandText {
+  color: var(--accent-a);
+}
+
+.themeLight .searchInput,
+.themeDark .searchInput,
+.themeLight .textInput,
+.themeDark .textInput,
+.themeLight .selectInput,
+.themeDark .selectInput {
+  color: var(--text-color);
+}
+
+.themeLight .searchInput::placeholder,
+.themeDark .searchInput::placeholder,
+.themeLight .textInput::placeholder,
+.themeDark .textInput::placeholder {
+  color: var(--muted-color);
+}
+
+.themeLight .profileRole,
+.themeDark .profileRole,
+.themeLight .helperText,
+.themeDark .helperText,
+.themeLight .hitMeta span,
+.themeDark .hitMeta span,
+.themeLight .recentMeta span,
+.themeDark .recentMeta span,
+.themeLight .nowPlayingArtist,
+.themeDark .nowPlayingArtist,
+.themeLight .bottomTrackMeta span,
+.themeDark .bottomTrackMeta span,
+.themeLight .playlistInfo span,
+.themeDark .playlistInfo span,
+.themeLight .albumMeta span,
+.themeDark .albumMeta span,
+.themeLight .statLabel,
+.themeDark .statLabel,
+.themeLight .nodeArtist,
+.themeDark .nodeArtist,
+.themeLight .sidePlayerArtist,
+.themeDark .sidePlayerArtist,
+.themeLight .menuText,
+.themeDark .menuText,
+.themeLight .blockHeader span,
+.themeDark .blockHeader span {
+  color: var(--muted-color);
+}
+
+.themeLight .topIconButton,
+.themeDark .topIconButton {
+  background: var(--icon-bg);
+  color: var(--icon-text);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.topIconButton:hover {
+  transform: translateY(-2px);
+}
+
+.topIconButton:active {
+  transform: scale(0.96);
+}
+
+.themeToggleActive {
+  background: linear-gradient(
+    135deg,
+    var(--accent-a),
+    var(--accent-b)
+  ) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 14px 30px rgba(109, 94, 252, 0.28) !important;
+}
+
+.themeLight .menuItemActive,
+.themeDark .menuItemActive {
+  background: linear-gradient(
+    135deg,
+    rgba(109, 94, 252, 0.14),
+    rgba(56, 189, 248, 0.14)
+  );
+  border-color: rgba(109, 94, 252, 0.25);
+}
+
+.themeDark .mixMeta strong,
+.themeDark .hitMeta strong,
+.themeDark .recentMeta strong,
+.themeDark .nowPlayingTitle,
+.themeDark .bottomTrackMeta strong,
+.themeDark .playlistInfo strong,
+.themeDark .albumMeta strong,
+.themeDark .statValue,
+.themeDark .nodeSong,
+.themeDark .sidePlayerTitle,
+.themeDark .menuTitle,
+.themeDark .profileName,
+.themeDark .blockHeader h2,
+.themeDark .modalTitle,
+.themeDark .fieldLabel {
+  color: #f8fbff;
+}
+
+.themeLight .mixMeta strong,
+.themeLight .hitMeta strong,
+.themeLight .recentMeta strong,
+.themeLight .nowPlayingTitle,
+.themeLight .bottomTrackMeta strong,
+.themeLight .playlistInfo strong,
+.themeLight .albumMeta strong,
+.themeLight .statValue,
+.themeLight .nodeSong,
+.themeLight .sidePlayerTitle,
+.themeLight .menuTitle,
+.themeLight .profileName,
+.themeLight .blockHeader h2,
+.themeLight .modalTitle,
+.themeLight .fieldLabel {
+  color: #0f172a;
+}
+
+.themeDark .playerView {
+  background:
+    radial-gradient(circle at top, rgba(90, 119, 255, 0.22), transparent 32%),
+    rgba(8, 14, 25, 0.96);
+}
+
+.themeLight .playerView {
+  background:
+    radial-gradient(circle at top, rgba(109, 94, 252, 0.12), transparent 30%),
+    rgba(255, 255, 255, 0.96);
+}
+/* ===== Fix modo inmersivo: visibilidad de textos en modo claro ===== */
+
+.themeLight .playerTopBadge,
+.themeLight .immersiveLabel,
+.themeLight .immersiveArtist,
+.themeLight .nodeLabel,
+.themeLight .nodeArtist,
+.themeLight .immersiveProgressHeader span,
+.themeLight .sidePlayerLabel,
+.themeLight .sidePlayerArtist {
+  color: #5b6b85 !important;
+}
+
+.themeLight .immersiveTitle,
+.themeLight .nodeSong,
+.themeLight .sidePlayerTitle {
+  color: #0f172a !important;
+}
+
+.themeLight .immersiveBadge {
+  background: rgba(109, 94, 252, 0.1) !important;
+  border: 1px solid rgba(109, 94, 252, 0.2) !important;
+  color: #334155 !important;
+}
+
+.themeLight .nodeCard {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid #d8e3f2 !important;
+}
+
+.themeLight .currentNodeCard {
+  background: linear-gradient(
+    135deg,
+    rgba(109, 94, 252, 0.12),
+    rgba(56, 189, 248, 0.12)
+  ) !important;
+  border: 1px solid rgba(109, 94, 252, 0.25) !important;
+}
+
+.themeLight .sidePlayerCard {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid #d8e3f2 !important;
+}
+
+.themeLight .closeButton {
+  color: #0f172a !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid #d8e3f2 !important;
+}
+
+.themeLight .secondaryAction {
+  color: #0f172a !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid #d8e3f2 !important;
+}
+
+.themeLight .primaryAction {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #6d5efc, #38bdf8) !important;
+  border: none !important;
+}
+
+.themeLight .playerTopBar,
+.themeLight .immersiveMeta,
+.themeLight .immersiveRight,
+.themeLight .nodeStrip {
+  color: #0f172a !important;
+}
+
+.themeLight .waveBlock {
+  opacity: 0.55;
+}
+
+.themeLight .progressBar {
+  accent-color: #6d5efc;
+}
+/* ===== Pulido premium: modo inmersivo en claro ===== */
+
+.themeLight .playerView {
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(109, 94, 252, 0.16),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at top right,
+      rgba(56, 189, 248, 0.16),
+      transparent 26%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.96),
+      rgba(244, 248, 255, 0.98)
+    );
+  border: 1px solid rgba(216, 227, 242, 0.95);
+  box-shadow:
+    0 30px 80px rgba(99, 102, 241, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  color: #0f172a;
+}
+
+.themeLight .playerTopBar {
+  margin-bottom: 12px;
+}
+
+.themeLight .playerTopBadge {
+  background: linear-gradient(
+    135deg,
+    rgba(109, 94, 252, 0.12),
+    rgba(56, 189, 248, 0.14)
+  );
+  color: #4f46e5 !important;
+  border: 1px solid rgba(109, 94, 252, 0.18);
+  box-shadow: 0 10px 24px rgba(109, 94, 252, 0.12);
+}
+
+.themeLight .immersiveArtwork {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(239, 246, 255, 0.9)
+  );
+  border: 1px solid rgba(216, 227, 242, 0.95);
+  box-shadow:
+    0 24px 50px rgba(56, 189, 248, 0.12),
+    0 18px 36px rgba(109, 94, 252, 0.16);
+  overflow: hidden;
+}
+
+.themeLight .immersiveArtwork img {
+  filter: saturate(1.06) contrast(1.03);
+}
+
+.themeLight .immersiveLabel {
+  color: #6366f1 !important;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.themeLight .immersiveTitle {
+  color: #0f172a !important;
+  text-shadow: none;
+}
+
+.themeLight .immersiveArtist {
+  color: #475569 !important;
+  font-weight: 700;
+}
+
+.themeLight .immersiveBadges {
+  gap: 10px;
+}
+
+.themeLight .immersiveBadge {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border: 1px solid rgba(109, 94, 252, 0.14) !important;
+  color: #334155 !important;
+  box-shadow: 0 10px 22px rgba(109, 94, 252, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.themeLight .sidePlayerCard {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.94),
+    rgba(243, 248, 255, 0.96)
+  ) !important;
+  border: 1px solid rgba(216, 227, 242, 0.95) !important;
+  box-shadow:
+    0 18px 40px rgba(109, 94, 252, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.themeLight .sidePlayerLabel {
+  color: #6366f1 !important;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.themeLight .sidePlayerTitle {
+  color: #0f172a !important;
+}
+
+.themeLight .sidePlayerArtist {
+  color: #64748b !important;
+}
+
+.themeLight .sideBars span {
+  background: linear-gradient(180deg, #60a5fa 0%, #6d5efc 55%, #8b5cf6 100%);
+  box-shadow: 0 10px 22px rgba(109, 94, 252, 0.16);
+}
+
+.themeLight .nodeStrip {
+  gap: 18px;
+}
+
+.themeLight .nodeCard {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92),
+    rgba(245, 248, 255, 0.96)
+  ) !important;
+  border: 1px solid rgba(216, 227, 242, 0.95) !important;
+  box-shadow:
+    0 16px 34px rgba(100, 116, 139, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.themeLight .currentNodeCard {
+  background: linear-gradient(
+    135deg,
+    rgba(109, 94, 252, 0.14),
+    rgba(56, 189, 248, 0.16)
+  ) !important;
+  border: 1px solid rgba(109, 94, 252, 0.22) !important;
+  box-shadow:
+    0 20px 40px rgba(109, 94, 252, 0.14),
+    0 8px 20px rgba(56, 189, 248, 0.1);
+}
+
+.themeLight .nodeLabel {
+  color: #6366f1 !important;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.themeLight .nodeSong {
+  color: #0f172a !important;
+}
+
+.themeLight .nodeArtist {
+  color: #64748b !important;
+}
+
+.themeLight .waveBlock {
+  height: 92px;
+  border-radius: 24px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(99, 102, 241, 0.55) 0 3px,
+      rgba(59, 130, 246, 0.12) 3px 10px
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.76),
+      rgba(240, 245, 255, 0.92)
+    );
+  border: 1px solid rgba(216, 227, 242, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  opacity: 1;
+}
+
+.themeLight .immersiveProgressHeader span {
+  color: #475569 !important;
+  font-weight: 800;
+}
+
+.themeLight .progressBar {
+  accent-color: #6d5efc;
+}
+
+.themeLight .secondaryAction {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.94),
+    rgba(243, 248, 255, 0.98)
+  ) !important;
+  border: 1px solid rgba(216, 227, 242, 0.95) !important;
+  color: #0f172a !important;
+  box-shadow: 0 14px 28px rgba(100, 116, 139, 0.08);
+}
+
+.themeLight .secondaryAction:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(100, 116, 139, 0.12);
+}
+
+.themeLight .primaryAction {
+  background: linear-gradient(135deg, #6d5efc, #38bdf8) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 18px 34px rgba(109, 94, 252, 0.24);
+}
+
+.themeLight .primaryAction:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 40px rgba(109, 94, 252, 0.28);
+}
+
+.themeLight .closeButton {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(245, 248, 255, 0.95)
+  ) !important;
+  border: 1px solid rgba(216, 227, 242, 0.95) !important;
+  color: #0f172a !important;
+  box-shadow: 0 12px 24px rgba(100, 116, 139, 0.08);
+}
+
+.themeLight .closeButton:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+/* ===== Compactar modo inmersivo ===== */
+
+.playerView {
+  width: min(980px, 100%) !important;
+  max-height: 88vh !important;
+  padding: 18px !important;
+  border-radius: 28px !important;
+}
+
+.immersiveGrid {
+  grid-template-columns: 1fr 0.78fr !important;
+  gap: 18px !important;
+  margin-bottom: 18px !important;
+}
+
+.immersiveLeft {
+  gap: 14px !important;
+}
+
+.immersiveArtwork {
+  width: min(250px, 100%) !important;
+  border-radius: 24px !important;
+}
+
+.immersiveInitial {
+  font-size: clamp(3.4rem, 7vw, 5rem) !important;
+}
+
+.immersiveTitle {
+  font-size: clamp(1.8rem, 3.6vw, 3rem) !important;
+  line-height: 1 !important;
+}
+
+.immersiveArtist {
+  font-size: 1rem !important;
+}
+
+.immersiveBadges {
+  gap: 8px !important;
+}
+
+.immersiveBadge {
+  padding: 8px 10px !important;
+  font-size: 0.76rem !important;
+}
+
+.sidePlayerCard {
+  padding: 18px !important;
+  border-radius: 24px !important;
+}
+
+.sidePlayerTitle {
+  font-size: 1.2rem !important;
+}
+
+.sidePlayerArtist {
+  font-size: 0.9rem !important;
+}
+
+.sideBars {
+  min-height: 120px !important;
+  margin-top: 12px !important;
+  gap: 10px !important;
+}
+
+.nodeStrip {
+  gap: 10px !important;
+  margin-bottom: 18px !important;
+}
+
+.nodeCard {
+  min-height: 96px !important;
+  padding: 14px !important;
+  border-radius: 18px !important;
+}
+
+.nodeLabel {
+  font-size: 0.72rem !important;
+}
+
+.nodeSong {
+  font-size: 0.92rem !important;
+}
+
+.nodeArtist {
+  font-size: 0.8rem !important;
+}
+
+.waveBlock {
+  height: 62px !important;
+  margin-bottom: 14px !important;
+  border-radius: 18px !important;
+}
+
+.immersiveProgressHeader {
+  margin-bottom: 8px !important;
+  font-size: 0.85rem !important;
+}
+
+.immersiveControls {
+  margin-top: 14px !important;
+  gap: 10px !important;
+}
+
+.secondaryAction,
+.primaryAction {
+  padding: 11px 16px !important;
+  border-radius: 14px !important;
+  font-size: 0.9rem !important;
+}
+
+.playerTopBar {
+  margin-bottom: 14px !important;
+}
+
+.playerTopBadge {
+  padding: 8px 12px !important;
+  font-size: 0.76rem !important;
+}
+
+.closeButton {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 12px !important;
+}
+
+@media (max-width: 900px) {
+  .playerView {
+    width: min(92vw, 92vw) !important;
+    padding: 16px !important;
+  }
+
+  .immersiveGrid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .immersiveArtwork {
+    width: min(210px, 100%) !important;
+  }
+
+  .nodeStrip {
+    grid-template-columns: 1fr !important;
+  }
+}
