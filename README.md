@@ -1,73 +1,91 @@
-# React + TypeScript + Vite
+# Reproductor de Música en TypeScript
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web desarrollada en **TypeScript** con **React + Vite** que permite gestionar y reproducir canciones mediante una interfaz moderna, visual e interactiva.
 
-Currently, two official plugins are available:
+Este proyecto fue construido como solución académica para un taller enfocado en estructuras de datos, especialmente en la manipulación de una lista de reproducción con operaciones como inserción al inicio, al final, en una posición específica, eliminación y navegación entre canciones.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Descripción general
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+El sistema funciona completamente en **frontend**, sin dependencia de backend, y utiliza un catálogo local de canciones para ofrecer una experiencia estable, rápida y alineada con los requerimientos del taller.
 
-## Expanding the ESLint configuration
+La aplicación incluye reproducción de audio, gestión visual de playlist, búsqueda, modo inmersivo, vista de álbum y cambio entre tema claro y oscuro.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Objetivo del proyecto
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Desarrollar un reproductor de música interactivo en TypeScript que permita demostrar de forma práctica operaciones propias de una lista de reproducción, integrando una interfaz moderna y funcionalidades complementarias que mejoren la experiencia del usuario.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Características principales
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Reproducción de canciones locales en formato MP3
+- Portadas visuales para cada canción
+- Inserción de canciones:
+  - al inicio
+  - al final
+  - en una posición específica
+- Eliminación de canciones
+- Navegación entre canciones:
+  - anterior
+  - siguiente
+- Modo inmersivo de reproducción
+- Vista de lista de reproducción
+- Vista de álbum
+- Barra de búsqueda por título o artista
+- Cambio entre modo claro y modo oscuro
+- Persistencia del tema visual usando `localStorage`
+- Funcionamiento completo en frontend sin dependencia de backend
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+## Tecnologías utilizadas
+
+- **TypeScript**
+- **React**
+- **Vite**
+- **CSS Modules**
+- **HTML5 Audio API**
+
+---
+
+## Estructura del proyecto
+
+```text
+music-player/
+├─ public/
+│  ├─ audio/
+│  │  ├─ song-1.mp3
+│  │  ├─ song-2.mp3
+│  │  └─ song-3.mp3
+│  ├─ covers/
+│  │  ├─ energia.png
+│  │  ├─ baila.png
+│  │  └─ hiphop101.png
+│  ├─ favicon.svg
+│  ├─ icons.svg
+│  └─ marshmello-2d.png
+│
+├─ src/
+│  ├─ data/
+│  │  └─ demoTracks.ts
+│  ├─ styles/
+│  │  ├─ globals.css
+│  │  └─ App.module.css
+│  ├─ App.tsx
+│  └─ main.tsx
+│
+├─ .gitignore
+├─ LICENSE_ASSETS.txt
+├─ README.md
+├─ eslint.config.js
+├─ index.html
+├─ package-lock.json
+├─ package.json
+├─ tsconfig.app.json
+├─ tsconfig.json
+├─ tsconfig.node.json
+└─ vite.config.ts
